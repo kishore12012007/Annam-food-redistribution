@@ -73,6 +73,7 @@
     </section>
 
     <script src="script.js"></script>
+
 <script>
 const loginForm = document.getElementById("loginForm");
 
@@ -87,6 +88,7 @@ loginForm.addEventListener("submit", async function(event) {
     };
 
     try {
+
         const response = await fetch("/login", {
             method: "POST",
             headers: {
@@ -96,10 +98,14 @@ loginForm.addEventListener("submit", async function(event) {
         });
 
         const result = await response.json();
-
+        console.log("LOGIN RESPONSE:", result);
         alert(result.message);
 
         if (response.ok) {
+localStorage.setItem("user_id", result.user_id);
+localStorage.setItem("user_name", result.name);
+localStorage.setItem("user_role", result.role);
+
             if (result.role === "Donor") {
                 window.location.href = "donor-dashboard.html";
             }
@@ -112,13 +118,18 @@ loginForm.addEventListener("submit", async function(event) {
             else if (result.role === "Volunteer") {
                 window.location.href = "volunteer-dashboard.html";
             }
+
         }
 
     } catch (error) {
+
         alert("Unable to connect to ANNAM server.");
         console.error(error);
+
     }
+
 });
 </script>
+
 </body>
 </html>

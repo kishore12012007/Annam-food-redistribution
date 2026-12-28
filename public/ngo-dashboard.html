@@ -87,54 +87,5 @@
     </main>
 
     <script src="script.js"></script>
-<script>
-const loginForm = document.getElementById("loginForm");
-console.log("ANNAM LOGIN SCRIPT RUNNING");
-console.log(loginForm);
-loginForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const userData = {
-        email: document.getElementById("loginEmail").value,
-        password: document.getElementById("loginPassword").value,
-        role: document.getElementById("loginRole").value
-    };
-
-    try {
-        const response = await fetch("/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(userData)
-        });
-
-        const result = await response.json();
-
-        alert(result.message);
-
-        if (response.ok) {
-            if (result.role === "Donor") {
-                window.location.href = "donor-dashboard.html";
-            }
-            else if (result.role === "NGO") {
-                window.location.href = "ngo-dashboard.html";
-            }
-            else if (result.role === "Admin") {
-                window.location.href = "admin-dashboard.html";
-            }
-            else if (result.role === "Volunteer") {
-                window.location.href = "volunteer-dashboard.html";
-            }
-        }
-
-    } catch (error) {
-        alert("Unable to connect to ANNAM server.");
-        console.error(error);
-    }
-
-});
-</script>
 </body>
 </html>
