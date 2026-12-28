@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ANNAM</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ANNAM</h2>
+            <a href="index.html" class="nav-btn">Home</a>
+        </nav>
+    </header>
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <h1>Welcome Back!</h1>
+
+            <p>Login to your ANNAM account.</p>
+
+            <form id="loginForm">
+
+                <label for="loginRole">Login As</label>
+
+                <select id="loginRole" required>
+                    <option value="">Select your role</option>
+                    <option value="Donor">Food Donor</option>
+                    <option value="NGO">NGO</option>
+                    <option value="Volunteer">Volunteer</option>
+                    <option value="Admin">Admin</option>
+                </select>
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="register-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+<script>
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const userData = {
+        email: document.getElementById("loginEmail").value,
+        password: document.getElementById("loginPassword").value,
+        role: document.getElementById("loginRole").value
+    };
+
+    try {
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        if (response.ok) {
+            if (result.role === "Donor") {
+                window.location.href = "donor-dashboard.html";
+            }
+            else if (result.role === "NGO") {
+                window.location.href = "ngo-dashboard.html";
+            }
+            else if (result.role === "Admin") {
+                window.location.href = "admin-dashboard.html";
+            }
+            else if (result.role === "Volunteer") {
+                window.location.href = "volunteer-dashboard.html";
+            }
+        }
+
+    } catch (error) {
+        alert("Unable to connect to ANNAM server.");
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>

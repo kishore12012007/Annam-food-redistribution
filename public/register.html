@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | ANNAM</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ANNAM</h2>
+            <a href="index.html" class="nav-btn">Home</a>
+        </nav>
+    </header>
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <h1>Join ANNAM</h1>
+
+            <p>Create your account and become part of the change.</p>
+
+            <form id="registerForm">
+
+                <label for="role">Register As</label>
+
+                <select id="role" required>
+                    <option value="">Select your role</option>
+                    <option value="Donor">Food Donor</option>
+                    <option value="NGO">NGO</option>
+                </select>
+
+                <label for="name">Full Name / Organisation Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <label for="address">Address</label>
+                <textarea id="address"
+                    placeholder="Enter your address"
+                    rows="3" required></textarea>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    placeholder="Create a password"
+                    minlength="8" required>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script >
+const registerForm = document.getElementById("registerForm");
+console.log(registerForm);
+console.log("ANNAM registration script is running!");
+registerForm.addEventListener("submit", async function(event) {
+    console.log("Register button clicked!");
+    event.preventDefault();
+
+    const userData = {
+        full_name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value
+    };
+
+    try {
+        const response = await fetch("/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        if (response.ok) {
+            registerForm.reset();
+        }
+
+    } catch (error) {
+        alert("Unable to connect to the server.");
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>

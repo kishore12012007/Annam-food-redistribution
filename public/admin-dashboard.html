@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ANNAM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ANNAM ADMIN</h2>
+            <a href="login.html" class="nav-btn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <p class="section-tag">ADMIN PORTAL</p>
+                <h1>Admin Dashboard</h1>
+                <p>Monitor food donations and NGO requests.</p>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Donations</h3>
+                <h2 id="adminTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Requests</h3>
+                <h2 id="adminPending">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Accepted Requests</h3>
+                <h2 id="adminAccepted">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Collected Donations</h3>
+                <h2 id="adminCollected">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Donation Management -->
+        <section class="admin-section">
+
+            <h2>Donation Management</h2>
+
+            <div id="adminDonations"></div>
+
+        </section>
+
+        <!-- Request Management -->
+        <section class="admin-section">
+
+            <h2>NGO Request Management</h2>
+
+            <div id="adminRequests"></div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

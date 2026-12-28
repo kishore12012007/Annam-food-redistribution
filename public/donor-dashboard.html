@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | ANNAM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ANNAM</h2>
+            <a href="login.html" class="nav-btn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <p class="section-tag">DONOR PORTAL</p>
+                <h1>Donor Dashboard</h1>
+                <p>Manage your surplus food donations.</p>
+            </div>
+
+            <button class="add-btn" onclick="showDonationForm()">
+                + Add Donation
+            </button>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Donations</h3>
+                <h2 id="totalDonations">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available</h3>
+                <h2 id="availableDonations">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Collected</h3>
+                <h2 id="collectedDonations">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Donation Form -->
+        <section class="donation-form" id="donationForm">
+
+            <h2>Publish Food Donation</h2>
+
+            <form id="foodForm">
+
+                <label for="foodName">Food Name</label>
+                <input type="text" id="foodName"
+                    placeholder="Example: Vegetable Rice" required>
+
+                <label for="foodType">Food Category</label>
+                <select id="foodType" required>
+                    <option value="">Select category</option>
+                    <option>Vegetarian</option>
+                    <option>Non-Vegetarian</option>
+                    <option>Snacks</option>
+                    <option>Fruits</option>
+                    <option>Bakery</option>
+                </select>
+
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity"
+                    min="1" placeholder="Number of meals / portions"
+                    required>
+
+                <label for="preparedTime">Preparation Date and Time</label>
+                <input type="datetime-local" id="preparedTime" required>
+
+                <label for="deadline">Consume Before</label>
+                <input type="datetime-local" id="deadline" required>
+
+                <label for="pickupLocation">Pickup Location</label>
+                <textarea id="pickupLocation"
+                    placeholder="Enter complete pickup address"
+                    required></textarea>
+
+                <button type="submit" class="register-btn">
+                    Publish Donation
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Donation List -->
+        <section class="donation-list">
+
+            <h2>My Food Donations</h2>
+
+            <div id="donationCards">
+                <p>No donations published yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard | ANNAM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ANNAM</h2>
+            <a href="login.html" class="nav-btn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <p class="section-tag">NGO PORTAL</p>
+                <h1>NGO Dashboard</h1>
+                <p>Discover surplus food and request donations.</p>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Available Donations</h3>
+                <h2 id="ngoAvailable">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>My Requests</h3>
+                <h2 id="ngoRequests">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Accepted Requests</h3>
+                <h2 id="ngoAccepted">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="ngo-search">
+
+            <h2>Find Available Food</h2>
+
+            <input
+                type="text"
+                id="searchFood"
+                placeholder="Search food by name or location..."
+            >
+
+            <select id="filterCategory">
+                <option value="">All Categories</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Bakery">Bakery</option>
+            </select>
+
+            <button onclick="filterFood()">Search</button>
+
+        </section>
+
+        <!-- Available Food -->
+        <section class="donation-list">
+
+            <h2>Available Food Donations</h2>
+
+            <div id="ngoFoodCards">
+
+                <p>No food donations are available right now.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+<script>
+const loginForm = document.getElementById("loginForm");
+console.log("ANNAM LOGIN SCRIPT RUNNING");
+console.log(loginForm);
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const userData = {
+        email: document.getElementById("loginEmail").value,
+        password: document.getElementById("loginPassword").value,
+        role: document.getElementById("loginRole").value
+    };
+
+    try {
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        if (response.ok) {
+            if (result.role === "Donor") {
+                window.location.href = "donor-dashboard.html";
+            }
+            else if (result.role === "NGO") {
+                window.location.href = "ngo-dashboard.html";
+            }
+            else if (result.role === "Admin") {
+                window.location.href = "admin-dashboard.html";
+            }
+            else if (result.role === "Volunteer") {
+                window.location.href = "volunteer-dashboard.html";
+            }
+        }
+
+    } catch (error) {
+        alert("Unable to connect to ANNAM server.");
+        console.error(error);
+    }
+
+});
+</script>
+</body>
+</html>

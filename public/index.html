@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNAM | Share Food, Spread Hope</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F7F5ED;
+            color: #203C2E;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F7F5ED;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #174C35;
+        }
+
+        .logo span {
+            color: #D89B55;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #365442;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #D18C3C;
+        }
+
+        .nav-btn {
+            background: #174C35;
+            color: white !important;
+            padding: 12px 23px;
+            border-radius: 30px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 590px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .tag {
+            color: #A36E32;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #39815A;
+        }
+
+        .hero p {
+            color: #6B796E;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #174C35;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #39815A;
+            transform: translateY(-4px);
+        }
+
+        .hero-image {
+            width: 48%;
+            height: 440px;
+            background:
+                linear-gradient(#00000010, #00000010),
+                url('https://images.unsplash.com/photo-1547592180-85f173990554?w=1000')
+                center/cover;
+            border-radius: 48% 48% 18% 18%;
+            box-shadow: 0 20px 50px #174c3520;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            background: #174C35;
+            color: white;
+            text-align: center;
+            padding: 75px 10%;
+            border-radius: 90px 90px 0 0;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .intro p {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.9;
+            color: #D9E9DC;
+        }
+
+        /* ROLE SECTION */
+
+        .roles {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #788579;
+        }
+
+        .role-list {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .role {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 35px 40px;
+            margin-bottom: 25px;
+            border-radius: 80px 20px 80px 20px;
+            transition: 0.35s;
+        }
+
+        .role:hover {
+            transform: translateX(10px);
+        }
+
+        .role:nth-child(1) {
+            background: #E3EDE1;
+        }
+
+        .role:nth-child(2) {
+            background: #F0E8D9;
+        }
+
+        .role:nth-child(3) {
+            background: #E6EAE1;
+        }
+
+        .role:nth-child(4) {
+            background: #E9E3D9;
+        }
+
+        .role-info {
+            max-width: 570px;
+        }
+
+        .role-number {
+            font-size: 13px;
+            color: #A77C42;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .role h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin: 8px 0;
+        }
+
+        .role p {
+            color: #68766A;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .role a {
+            text-decoration: none;
+            background: #174C35;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .role a:hover {
+            background: #D18C3C;
+        }
+
+        /* HOW IT WORKS */
+
+        .process {
+            background: #E5EDDF;
+            padding: 85px 8%;
+            text-align: center;
+            border-radius: 90px 90px 0 0;
+        }
+
+        .process h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 45px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .step {
+            max-width: 210px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            margin: auto auto 20px;
+            border-radius: 50%;
+            background: #174C35;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #718071;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #123B29;
+            color: white;
+            padding: 55px 8% 25px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        footer h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #C4D4C8;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #E5EDDF;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #496653;
+            padding-top: 22px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 17px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                width: 100%;
+                height: 330px;
+            }
+
+            .role {
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 35px 12px;
+            }
+
+            .section-heading h2,
+            .process h2 {
+                font-size: 32px;
+            }
+
+            .intro {
+                border-radius: 50px 50px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo">ANNAM<span>.</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#roles">Explore</a>
+            <a href="#process">How It Works</a>
+            <a href="login.html" class="nav-btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">FOOD SHARING • HUMANITY • HOPE</div>
+
+            <h1>
+                A Little Food.<br>
+                <span>A Lot of Hope.</span>
+            </h1>
+
+            <p>
+                Every day, good food goes to waste while
+                people go hungry. ANNAM brings donors,
+                NGOs and volunteers together to make
+                every meal count.
+            </p>
+
+            <a href="register.html" class="primary-btn">
+                Join Our Mission →
+            </a>
+
+        </div>
+
+        <div class="hero-image"></div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="intro" id="about">
+
+        <h2>Good Food Deserves a Second Chance.</h2>
+
+        <p>
+            ANNAM is a food redistribution platform that
+            connects people and organisations with surplus
+            food to communities that need it. Together,
+            we can reduce food waste and build a more
+            caring society.
+        </p>
+
+    </section>
+
+    <!-- ROLES -->
+
+    <section class="roles" id="roles">
+
+        <div class="section-heading">
+            <h2>Be a Part of ANNAM</h2>
+            <p>Different roles. One meaningful mission.</p>
+        </div>
+
+        <div class="role-list">
+
+            <div class="role">
+                <div class="role-info">
+                    <div class="role-number">01 / FOOD DONATION</div>
+                    <h3>Donor</h3>
+                    <p>
+                        Have surplus food? Share it with
+                        organisations and help feed people
+                        who need it.
+                    </p>
+                </div>
+                <a href="login.html">Explore Donor →</a>
+            </div>
+
+            <div class="role">
+                <div class="role-info">
+                    <div class="role-number">02 / COMMUNITY SUPPORT</div>
+                    <h3>NGO</h3>
+                    <p>
+                        Discover available food donations,
+                        request meals and support your
+                        local community.
+                    </p>
+                </div>
+                <a href="login.html">Explore NGO →</a>
+            </div>
+
+            <div class="role">
+                <div class="role-info">
+                    <div class="role-number">03 / HELPING HANDS</div>
+                    <h3>Volunteer</h3>
+                    <p>
+                        Help collect food, coordinate
+                        pickups and make sure donations
+                        reach the right people.
+                    </p>
+                </div>
+                <a href="login.html">Join as Volunteer →</a>
+            </div>
+
+            <div class="role">
+                <div class="role-info">
+                    <div class="role-number">04 / PLATFORM MANAGEMENT</div>
+                    <h3>Admin</h3>
+                    <p>
+                        Monitor users, manage donations,
+                        oversee requests and track
+                        distribution activities.
+                    </p>
+                </div>
+                <a href="login.html">Admin Login →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="process" id="process">
+
+        <h2>How ANNAM Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Donate</h3>
+                <p>Donors list their available surplus food.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Connect</h3>
+                <p>NGOs find and request suitable donations.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Collect</h3>
+                <p>Volunteers help coordinate food collection.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Distribute</h3>
+                <p>Food reaches people who need support.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>ANNAM.</h2>
+                <p>Reducing food waste.<br>Sharing hope. Feeding lives.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <br>
+                <a href="index.html">Home</a>
+                <a href="register.html">Register</a>
+                <a href="login.html">Login</a>
+            </div>
+
+            <div>
+                <h3>Our Mission</h3>
+                <br>
+                <p>Share more. Waste less.<br>Care for everyone.</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 ANNAM. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>
