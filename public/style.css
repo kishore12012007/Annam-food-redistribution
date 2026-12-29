@@ -1035,3 +1035,270 @@ input, select, textarea {
     margin: 10px 0;
     font-size: 14px;
 }
+
+/* USER SEARCH */
+
+#searchUsers {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    margin: 15px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#searchUsers:focus {
+    border-color: #4CAF50;
+}
+
+#searchUsers::placeholder {
+    color: #999;
+}
+
+/* COMMON BUTTON DESIGN */
+
+.btn-accept,
+.btn-reject,
+.btn-request,
+.btn-cancel,
+.btn-collect,
+.btn-delete,
+.btn-update {
+    padding: 11px 20px;
+    margin: 8px 6px 8px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+/* ACCEPT BUTTON */
+
+.btn-accept {
+    background-color: #218838;
+}
+
+.btn-accept:hover {
+    background-color: #176b2c;
+    transform: translateY(-2px);
+}
+
+/* REJECT BUTTON */
+
+.btn-reject {
+    background-color: #dc3545;
+}
+
+.btn-reject:hover {
+    background-color: #b52a37;
+    transform: translateY(-2px);
+}
+
+/* REQUEST FOOD BUTTON */
+
+.btn-request {
+    background-color: #2878c8;
+}
+
+.btn-request:hover {
+    background-color: #185b9c;
+    transform: translateY(-2px);
+}
+
+/* CANCEL BUTTON */
+
+.btn-cancel,
+.btn-delete {
+    background-color: #c0392b;
+}
+
+.btn-cancel:hover,
+.btn-delete:hover {
+    background-color: #922b21;
+    transform: translateY(-2px);
+}
+
+/* COLLECT BUTTON */
+
+.btn-collect {
+    background-color: #16866a;
+}
+
+.btn-collect:hover {
+    background-color: #10664f;
+    transform: translateY(-2px);
+}
+
+/* UPDATE BUTTON */
+
+.btn-update {
+    background-color: #526b82;
+}
+
+.btn-update:hover {
+    background-color: #354c63;
+    transform: translateY(-2px);
+}
+
+/* KEYBOARD FOCUS */
+
+.btn-accept:focus-visible,
+.btn-reject:focus-visible,
+.btn-request:focus-visible,
+.btn-cancel:focus-visible,
+.btn-collect:focus-visible,
+.btn-delete:focus-visible,
+.btn-update:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 3px;
+}
+.donation-status {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 8px 0;
+    border-radius: 20px;
+    background-color: #e8f1ff;
+    color: #245da8;
+    font-size: 13px;
+    font-weight: 600;
+}
+/* AVAILABLE STATUS */
+.donation-status.available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* RESERVED STATUS */
+.donation-status.reserved {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* COLLECTED STATUS */
+.donation-status.collected {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+/* COMMON BORDER FOR ALL CARDS */
+
+.step-card,
+.stat-card,
+.donation-card,
+.ngo-food-card,
+.admin-card,
+.admin-donation-card,
+.admin-request-card {
+    border: 2px solid #b5b5b5;
+}
+
+/* KEEP THE GREEN LEFT BORDER ON STAT CARDS */
+
+.stat-card {
+    border-left: 5px solid #24834c;
+}/* CARD HOVER EFFECT */
+
+.step-card,
+.stat-card,
+.donation-card,
+.ngo-food-card,
+.admin-card,
+.admin-donation-card,
+.admin-request-card {
+    transition: 0.3s ease;
+}
+
+.step-card:hover,
+.stat-card:hover,
+.donation-card:hover,
+.ngo-food-card:hover,
+.admin-card:hover,
+.admin-donation-card:hover,
+.admin-request-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(23, 76, 53, 0.12);
+}/* CARD CONTENT SPACING */
+.step-card,
+.stat-card,
+.donation-card,
+.ngo-food-card,
+.admin-card,
+.admin-donation-card,
+.admin-request-card {
+    line-height: 1.6;
+}/* SMOOTH CARD BORDER EFFECT */
+.step-card:hover,
+.stat-card:hover,
+.donation-card:hover,
+.ngo-food-card:hover,
+.admin-card:hover,
+.admin-donation-card:hover,
+.admin-request-card:hover {
+    border-color: #24834c;
+}/* CARD HEADING STYLE */
+.step-card h3,
+.stat-card h3,
+.donation-card h3,
+.ngo-food-card h3,
+.admin-card h3,
+.admin-donation-card h3,
+.admin-request-card h3 {
+    color: #174c35;
+    font-weight: 700;
+    margin-bottom: 12px;
+}/* CARD PARAGRAPH STYLE */
+.step-card p,
+.stat-card p,
+.donation-card p,
+.ngo-food-card p,
+.admin-card p,
+.admin-donation-card p,
+.admin-request-card p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 14px;
+}/* CARD BUTTON SPACING */
+.step-card button,
+.stat-card button,
+.donation-card button,
+.ngo-food-card button,
+.admin-card button,
+.admin-donation-card button,
+.admin-request-card button {
+    margin: 8px 8px 4px 0;
+}/* CARD SHADOW */
+.step-card,
+.stat-card,
+.donation-card,
+.ngo-food-card,
+.admin-card,
+.admin-donation-card,
+.admin-request-card {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}/* COMMON CARD RADIUS */
+.step-card,
+.stat-card,
+.donation-card,
+.ngo-food-card,
+.admin-card,
+.admin-donation-card,
+.admin-request-card {
+    border-radius: 14px;
+}/* RESPONSIVE CARD WIDTH */
+@media (max-width: 768px) {
+    .step-card,
+    .stat-card,
+    .donation-card,
+    .ngo-food-card,
+    .admin-card,
+    .admin-donation-card,
+    .admin-request-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

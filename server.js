@@ -322,6 +322,7 @@ app.get('/donor-requests/:donor_id', (req, res) => {
 
 });
 
+
 app.put('/update-request/:request_id', (req, res) => {
 
     const requestId = req.params.request_id;
@@ -354,62 +355,75 @@ app.put('/update-request/:request_id', (req, res) => {
             });
         }
 
-      
-if (status === "Accepted") {
+        const updateDonation = `
+            UPDATE donations d
+            JOIN requests r
+            ON d.donation_id = r.donation_id
+            SET d.status = ?
+            WHERE r.request_id = ?
+        `;
 
-    const updateDonation = `
-        UPDATE donations d
-        JOIN requests r
-        ON d.donation_id = r.donation_id
-        SET d.status = 'Reserved'
-        WHERE r.request_id = ?
-    `;
+        const donationStatus =
+            status === "Accepted" ? "Reserved" : "Available";
 
-    db.query(updateDonation, [requestId], (err) => {
+        db.query(updateDonation, [donationStatus, requestId], (err) => {
 
-        if (err) {
-            console.log(err);
-            return res.status(500).json({
-                message: "Request accepted, but donation status update failed."
+            if (err) {
+                console.log(err);
+                return res.status(500).json({
+                    message: "Request updated, but donation status update failed."
+                });
+            }
+
+            res.json({
+                success: true,
+                message: status === "Accepted"
+                    ? "Request accepted and food reserved successfully!"
+                    : "Request rejected and food made available successfully!"
             });
-        }
 
-        res.json({
-            success: true,
-            message: "Request accepted and food reserved successfully!"
         });
-
-    });
-
-} else {
-
-    res.json({
-        success: true,
-        message: "Request rejected successfully!"
-    });
-
-}
 
     });
 
 });
 
+
 app.get('/admin-stats', (req, res) => {
 
     const sql = `
         SELECT
-            (SELECT COUNT(*) FROM donations) AS totalDonations,
 
-            (SELECT COUNT(*) FROM requests
-             WHERE status = 'Requested') AS pendingRequests,
-
-            (SELECT COUNT(*) FROM requests
-             WHERE status = 'Accepted') AS acceptedRequests,
+            (SELECT COUNT(*) FROM donations)
+            AS totalDonations,
 
             (SELECT COUNT(*) FROM donations
-             WHERE status = 'Collected') AS collectedDonations,
+             WHERE status = 'Available')
+            AS availableDonations,
 
-             (SELECT COUNT(*) FROM users) AS totalUsers
+            (SELECT COUNT(*) FROM donations
+             WHERE status = 'Reserved')
+            AS reservedDonations,
+
+            (SELECT COUNT(*) FROM donations
+             WHERE status = 'Collected')
+            AS collectedDonations,
+
+            (SELECT COUNT(*) FROM requests
+             WHERE status = 'Requested')
+            AS pendingRequests,
+
+            (SELECT COUNT(*) FROM requests
+             WHERE status = 'Accepted')
+            AS acceptedRequests,
+
+            (SELECT COUNT(*) FROM users)
+            AS totalUsers,
+
+            (SELECT COUNT(*) FROM users
+             WHERE role = 'Volunteer')
+            AS totalVolunteers
+
     `;
 
     db.query(sql, (err, results) => {
@@ -463,6 +477,7 @@ app.get('/admin-donations', (req, res) => {
 
 });
 
+
 app.get('/admin-requests', (req, res) => {
 
     const sql = `
@@ -473,12 +488,16 @@ app.get('/admin-requests', (req, res) => {
             requests.requested_at,
             donations.food_name,
             donations.quantity,
-            users.full_name AS ngo_name
+            donations.pickup_location,
+            users.full_name AS ngo_name,
+            donor.full_name AS donor_name
         FROM requests
         JOIN donations
         ON requests.donation_id = donations.donation_id
         JOIN users
         ON requests.ngo_id = users.user_id
+        JOIN users AS donor
+        ON donations.donor_id = donor.user_id
         ORDER BY requests.requested_at DESC
     `;
 
@@ -495,41 +514,10 @@ app.get('/admin-requests', (req, res) => {
         res.json(results);
 
     });
-
-});
-
-app.get('/admin-users', (req, res) => {
-
-    const sql = `
-        SELECT
-            user_id,
-            full_name,
-            email,
-            phone,
-            address,
-            role
-        FROM users
-        ORDER BY user_id DESC
-    `;
-
-    db.query(sql, (err, results) => {
-
-        if (err) {
-            console.log(err);
-
-            return res.status(500).json({
-                message: "Unable to retrieve users."
-            });
-        }
-
-        res.json(results);
-
-    });
-
 });
 
 app.put('/admin-update-donation/:donation_id', (req, res) => {
-
+console.log("ADMIN UPDATE ROUTE REACHED!");
     const donationId = req.params.donation_id;
     const { status } = req.body;
 
@@ -564,6 +552,414 @@ app.put('/admin-update-donation/:donation_id', (req, res) => {
         res.json({
             success: true,
             message: "Donation status updated successfully!"
+        });
+
+    });
+
+});
+
+// VOLUNTEER - VIEW AVAILABLE TASKS
+
+app.get('/volunteer-available-tasks', (req, res) => {
+
+    const sql = `
+        SELECT
+            requests.request_id,
+            donations.food_name,
+            donations.quantity,
+            donations.pickup_location,
+            ngo.full_name AS ngo_name
+        FROM requests
+        JOIN donations
+        ON requests.donation_id = donations.donation_id
+        JOIN users AS ngo
+        ON requests.ngo_id = ngo.user_id
+        WHERE requests.status = 'Accepted'
+        AND donations.status = 'Reserved'
+        AND NOT EXISTS (
+            SELECT 1
+            FROM volunteer_tasks vt
+            WHERE vt.request_id = requests.request_id
+            AND vt.status IN ('Assigned', 'Collected')
+        )
+        ORDER BY requests.requested_at DESC
+    `;
+
+    db.query(sql, (err, results) => {
+
+        if (err) {
+            console.log(err);
+
+            return res.status(500).json({
+                message: "Unable to load available collection tasks."
+            });
+        }
+
+        res.json(results);
+
+    });
+
+});
+
+app.post('/volunteer-accept-task', (req, res) => {
+
+    const { request_id, volunteer_id } = req.body;
+
+    if (!request_id || !volunteer_id) {
+        return res.status(400).json({
+            message: "Missing task details."
+        });
+    }
+
+    const checkSql = `
+        SELECT requests.request_id
+        FROM requests
+        JOIN donations
+        ON requests.donation_id = donations.donation_id
+        JOIN users
+        ON users.user_id = ?
+        WHERE requests.request_id = ?
+        AND requests.status = 'Accepted'
+        AND donations.status = 'Reserved'
+        AND users.role = 'Volunteer'
+        AND NOT EXISTS (
+            SELECT 1
+            FROM volunteer_tasks vt
+            WHERE vt.request_id = requests.request_id
+            AND vt.status IN ('Assigned', 'Collected')
+        )
+    `;
+
+    db.query(checkSql, [volunteer_id, request_id], (err, results) => {
+
+        if (err) {
+            console.log(err);
+            return res.status(500).json({
+                message: "Unable to verify collection task."
+            });
+        }
+
+        if (results.length === 0) {
+            return res.status(400).json({
+                message: "This task is no longer available."
+            });
+        }
+
+        // Check whether a cancelled task already exists
+        const findCancelledSql = `
+            SELECT task_id
+            FROM volunteer_tasks
+            WHERE request_id = ?
+            AND status = 'Cancelled'
+            ORDER BY task_id DESC
+            LIMIT 1
+        `;
+
+        db.query(findCancelledSql, [request_id], (err, cancelledTasks) => {
+
+            if (err) {
+                console.log(err);
+                return res.status(500).json({
+                    message: "Unable to check previous tasks."
+                });
+            }
+
+            if (cancelledTasks.length > 0) {
+
+                // Reassign the cancelled task
+                const updateSql = `
+                    UPDATE volunteer_tasks
+                    SET volunteer_id = ?,
+                        status = 'Assigned',
+                        assigned_at = NOW(),
+                        collected_at = NULL
+                    WHERE task_id = ?
+                    AND status = 'Cancelled'
+                `;
+
+                db.query(
+                    updateSql,
+                    [volunteer_id, cancelledTasks[0].task_id],
+                    (err, result) => {
+
+                        if (err) {
+                            console.log(err);
+                            return res.status(500).json({
+                                message: "Unable to reassign collection task."
+                            });
+                        }
+
+                        if (result.affectedRows === 0) {
+                            return res.status(400).json({
+                                message: "Task is no longer available."
+                            });
+                        }
+
+                        res.json({
+                            success: true,
+                            message: "Collection task accepted successfully!"
+                        });
+
+                    }
+                );
+
+            } else {
+
+                // Create a new task if no cancelled task exists
+                const insertSql = `
+                    INSERT INTO volunteer_tasks
+                    (request_id, volunteer_id)
+                    VALUES (?, ?)
+                `;
+
+                db.query(insertSql, [request_id, volunteer_id], (err) => {
+
+                    if (err) {
+                        console.log(err);
+                        return res.status(500).json({
+                            message: "Unable to accept collection task."
+                        });
+                    }
+
+                    res.json({
+                        success: true,
+                        message: "Collection task accepted successfully!"
+                    });
+
+                });
+
+            }
+
+        });
+
+    });
+
+});
+
+
+ // VOLUNTEER - VIEW MY ACCEPTED TASKS
+
+app.get('/my-volunteer-tasks/:volunteer_id', (req, res) => {
+
+    const volunteerId = req.params.volunteer_id;
+
+    const sql = `
+        SELECT
+            vt.task_id,
+            vt.request_id,
+            vt.status,
+            vt.assigned_at,
+            donations.food_name,
+            donations.quantity,
+            donations.pickup_location,
+            ngo.full_name AS ngo_name
+        FROM volunteer_tasks vt
+        JOIN requests
+        ON vt.request_id = requests.request_id
+        JOIN donations
+        ON requests.donation_id = donations.donation_id
+        JOIN users AS ngo
+        ON requests.ngo_id = ngo.user_id
+        JOIN users AS volunteer
+        ON vt.volunteer_id = volunteer.user_id
+        WHERE vt.volunteer_id = ?
+        AND volunteer.role = 'Volunteer'
+        ORDER BY vt.assigned_at DESC
+    `;
+
+    db.query(sql, [volunteerId], (err, results) => {
+
+        if (err) {
+            console.log(err);
+
+            return res.status(500).json({
+                message: "Unable to load your collection tasks."
+            });
+        }
+
+        res.json(results);
+
+    });
+
+});
+
+app.post('/volunteer-mark-collected', (req, res) => {
+
+    const { task_id, volunteer_id } = req.body;
+
+    if (!task_id || !volunteer_id) {
+        return res.status(400).json({
+            message: "Missing task details."
+        });
+    }
+
+    const checkSql = `
+        SELECT
+            vt.task_id,
+            requests.donation_id
+        FROM volunteer_tasks AS vt
+        JOIN requests
+        ON vt.request_id = requests.request_id
+        JOIN users
+        ON users.user_id = vt.volunteer_id
+        WHERE vt.task_id = ?
+        AND vt.volunteer_id = ?
+        AND vt.status = 'Assigned'
+        AND users.role = 'Volunteer'
+    `;
+
+    db.query(checkSql, [task_id, volunteer_id], (err, results) => {
+
+        if (err) {
+            console.log(err);
+            return res.status(500).json({
+                message: "Unable to verify task."
+            });
+        }
+
+        if (results.length === 0) {
+            return res.status(400).json({
+                message: "Task not found or already collected."
+            });
+        }
+
+        const donationId = results[0].donation_id;
+
+        const updateTaskSql = `
+            UPDATE volunteer_tasks
+            SET status = 'Collected',
+                collected_at = NOW()
+            WHERE task_id = ?
+        `;
+
+        db.query(updateTaskSql, [task_id], (err) => {
+
+            if (err) {
+                console.log(err);
+                return res.status(500).json({
+                    message: "Unable to update task."
+                });
+            }
+
+            const updateDonationSql = `
+                UPDATE donations
+                SET status = 'Collected'
+                WHERE donation_id = ?
+            `;
+
+            db.query(updateDonationSql, [donationId], (err) => {
+
+                if (err) {
+                    console.log(err);
+                    return res.status(500).json({
+                        message: "Unable to update donation."
+                    });
+                }
+
+                res.json({
+                    success: true,
+                    message: "Food marked as collected successfully!"
+                });
+
+            });
+
+        });
+
+    });
+
+});
+
+app.get('/admin-users', (req, res) => {
+
+    const sql = `
+        SELECT
+            user_id,
+            full_name,
+            email,
+            phone,
+            address,
+            role
+        FROM users
+        ORDER BY user_id DESC
+    `;
+
+    db.query(sql, (err, results) => {
+
+        if (err) {
+            console.log(err);
+
+            return res.status(500).json({
+                message: "Unable to retrieve registered users."
+            });
+        }
+
+        res.json(results);
+
+    });
+
+});
+
+app.post('/volunteer-cancel-task', (req, res) => {
+
+    const { task_id, volunteer_id } = req.body;
+
+    if (!task_id || !volunteer_id) {
+        return res.status(400).json({
+            message: "Missing task details."
+        });
+    }
+
+    const checkSql = `
+        SELECT task_id
+        FROM volunteer_tasks
+        WHERE task_id = ?
+        AND volunteer_id = ?
+        AND status = 'Assigned'
+    `;
+
+    db.query(checkSql, [task_id, volunteer_id], (err, results) => {
+
+        if (err) {
+            console.log(err);
+            return res.status(500).json({
+                message: "Unable to verify task."
+            });
+        }
+
+        if (results.length === 0) {
+            return res.status(400).json({
+                message: "Task cannot be cancelled."
+            });
+        }
+
+        const updateSql = `
+            UPDATE volunteer_tasks
+            SET status = 'Cancelled'
+            WHERE task_id = ?
+            AND volunteer_id = ?
+            AND status = 'Assigned'
+        `;
+
+        db.query(updateSql, [task_id, volunteer_id], (err, result) => {
+
+            if (err) {
+                console.log(err);
+                return res.status(500).json({
+                    message: "Unable to cancel task."
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(400).json({
+                    message: "Task is no longer available for cancellation."
+                });
+            }
+
+            res.json({
+                success: true,
+                message: "Task cancelled successfully! Another volunteer can accept it."
+            });
+
         });
 
     });
